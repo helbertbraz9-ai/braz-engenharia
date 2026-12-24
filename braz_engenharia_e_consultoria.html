@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braz Engenharia e Consultoria | Mineração, Meio Ambiente e SST</title>
+    <meta name="description" content="Soluções integradas em Mineração, Meio Ambiente e Segurança do Trabalho. Regularização mineral e ambiental, laudos técnicos, projetos e geoprocessamento.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        braz: {
+                            dark: '#161E24',
+                            darkLight: '#1E2931',
+                            teal: '#3D9999',
+                            tealDark: '#2E7A7A',
+                            gold: '#C8A252',
+                            goldDark: '#AD883B',
+                            offwhite: '#F6F7F8',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle Topographic / Contour Line Background for Hero */
+        .bg-topo {
+            background-color: #161E24;
+            background-image: 
+                radial-gradient(circle at 85% 20%, rgba(61, 153, 153, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(200, 162, 82, 0.08) 0%, transparent 40%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60 C 30 40, 60 80, 120 50 M0 90 C 40 70, 80 110, 120 80 M0 30 C 35 10, 75 45, 120 20' fill='none' stroke='%23ffffff' stroke-opacity='0.04' stroke-width='1.2'/%3E%3C/svg%3E");
+            background-size: cover, cover, 180px 180px;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161E24;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3D9999;
+            border-radius: 4px;
+        }
+
+        /* Chat Widget Animations */
+        .chat-window {
+            transform-origin: bottom right;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .chat-hidden {
+            opacity: 0;
+            transform: scale(0.85) translateY(20px);
+            pointer-events: none;
+        }
+        .chat-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Toast notification */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-anim {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans text-braz-dark bg-braz-offwhite antialiased selection:bg-braz-teal selection:text-white">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-braz-dark/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Inline SVG -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <svg class="w-10 h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Braz Engenharia e Consultoria">
+                        <!-- Bold White Shield-'B' Monogram Outline -->
+                        <path d="M22 18 L48 6 L72 18 L72 44 C64 47 60 51 58 55 C74 59 83 70 83 84 C83 98 71 106 52 106 L22 106 Z" fill="#161E24" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+                        <!-- Upper Cavity: Mineral Teal (#3D9999) Leaf with Center Vein -->
+                        <path d="M35 47 C35 28 48 19 63 19 C63 36 53 49 38 51 C36 51.2 35 49.5 35 47 Z" fill="#3D9999"/>
+                        <path d="M36 50 C44 39 53 29 61 21" stroke="#161E24" stroke-width="2.6" stroke-linecap="round"/>
+                        <!-- Lower Cavity: Three Parallel Angled Gold (#C8A252) Mineral Strata Stripes -->
+                        <path d="M25 69 C35 66 43 60 54 57 C59 55.5 64 56.5 68 58.5 L66 64.5 C61 62.5 57 62 52 63.5 C42 66.5 34 72 25 75 Z" fill="#C8A252"/>
+                        <path d="M25 81 C36 77.5 45 71.5 56 68 C63 66 69 67.5 74 70 L72 76.5 C66 74 61 73.5 55 75 C44 78.5 35 84.5 25 87.5 Z" fill="#C8A252"/>
+                        <path d="M25 93 C36 89.5 46 83.5 58 80 C65 78 71 79.5 75 82 C74 85.5 72 88.5 69 91 C63 88.5 58 88 53 89.5 C43 92.5 35 97.5 25 100 Z" fill="#C8A252"/>
+                    </svg>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-display font-extrabold text-xl tracking-[0.16em] text-white">BRAZ</span>
+                        <span class="text-[9px] sm:text-[10px] font-medium tracking-[0.14em] text-braz-gold uppercase">Engenharia e Consultoria</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-medium text-gray-200 hover:text-braz-gold transition-colors">Início</a>
+                    <a href="#servicos" class="text-sm font-medium text-gray-200 hover:text-braz-gold transition-colors">Serviços</a>
+                    <a href="#sobre" class="text-sm font-medium text-gray-200 hover:text-braz-gold transition-colors">Sobre</a>
+                    <a href="#diferenciais" class="text-sm font-medium text-gray-200 hover:text-braz-gold transition-colors">Metodologia</a>
+                    <a href="#contato" class="text-sm font-medium text-gray-200 hover:text-braz-gold transition-colors">Contato</a>
+                </nav>
+
+                <!-- Header CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/5521997734339?text=Ol%C3%A1%2C%20Helberte!%20Vim%20pelo%20site%20da%20Braz%20Engenharia%20e%20Consultoria%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-braz-gold hover:bg-braz-goldDark text-braz-dark font-display font-bold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 shadow-lg shadow-braz-gold/20 hover:-translate-y-0.5">
+                        Solicitar Orçamento
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg text-gray-200 hover:text-white hover:bg-white/10 transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-braz-dark border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-braz-gold">Início</a>
+            <a href="#servicos" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-braz-gold">Serviços</a>
+            <a href="#sobre" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-braz-gold">Sobre</a>
+            <a href="#diferenciais" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-braz-gold">Metodologia</a>
+            <a href="#contato" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-braz-gold">Contato</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5521997734339?text=Ol%C3%A1%2C%20Helberte!%20Vim%20pelo%20site%20da%20Braz%20Engenharia%20e%20Consultoria%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-braz-gold text-braz-dark font-display font-bold py-3 rounded-lg">
+                    Solicitar Orçamento no WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="bg-topo relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden text-white">
+        <!-- Subtle top gold accent line -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-braz-teal via-braz-gold to-braz-teal opacity-60"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-braz-gold/40 text-braz-gold text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-braz-teal animate-pulse"></span>
+                        Atendimento Técnico em Todo o Brasil
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-[1.18] tracking-tight">
+                        Soluções Integradas em <span class="text-braz-gold">Engenharia</span>, <span class="text-braz-teal">Mineração</span> e Segurança
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Atuação especializada em Engenharia de Minas, Gestão Ambiental e Segurança do Trabalho. Regularização, laudos técnicos, projetos e monitoramento com rigor técnico para garantir segurança operacional e conformidade legal.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="https://wa.me/5521997734339?text=Ol%C3%A1%2C%20Helberte!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20Braz%20Engenharia%20e%20Consultoria." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 bg-braz-gold hover:bg-braz-goldDark text-braz-dark font-display font-bold px-7 py-4 rounded-xl transition-all duration-200 shadow-lg shadow-braz-gold/25 hover:-translate-y-0.5 text-center">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                            </svg>
+                            Solicitar Orçamento no WhatsApp
+                        </a>
+
+                        <a href="#servicos" 
+                           class="inline-flex items-center justify-center gap-2 border border-braz-teal text-white hover:bg-braz-teal/15 font-display font-semibold px-7 py-4 rounded-xl transition-all duration-200 text-center">
+                            Conhecer Serviços
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Authority Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-braz-darkLight/90 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-braz-gold to-braz-teal"></div>
+                        
+                        <div class="flex items-center justify-between mb-6 pb-5 border-b border-white/10">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-braz-gold font-semibold">Autoridade Técnica</p>
+                                <h2 class="font-display font-bold text-xl text-white mt-1">3 Pilares Integrados</h2>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-braz-teal/15 border border-braz-teal/30 flex items-center justify-center text-braz-teal">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 mb-7">
+                            <li class="flex items-start gap-3.5">
+                                <span class="mt-0.5 w-6 h-6 rounded-md bg-braz-gold/15 text-braz-gold flex items-center justify-center shrink-0 text-xs font-bold">01</span>
+                                <div>
+                                    <h3 class="font-display font-semibold text-white text-sm">Engenharia de Minas</h3>
+                                    <p class="text-gray-400 text-xs mt-0.5">Regularização ANM, lavra e geoprocessamento.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="mt-0.5 w-6 h-6 rounded-md bg-braz-teal/20 text-braz-teal flex items-center justify-center shrink-0 text-xs font-bold">02</span>
+                                <div>
+                                    <h3 class="font-display font-semibold text-white text-sm">Gestão & Licenciamento Ambiental</h3>
+                                    <p class="text-gray-400 text-xs mt-0.5">Conformidade legal, PRAD e estudos ambientais.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="mt-0.5 w-6 h-6 rounded-md bg-white/10 text-gray-200 flex items-center justify-center shrink-0 text-xs font-bold">03</span>
+                                <div>
+                                    <h3 class="font-display font-semibold text-white text-sm">Segurança do Trabalho (SST)</h3>
+                                    <p class="text-gray-400 text-xs mt-0.5">PGR, LTCAT, laudos técnicos e Normas Regulamentadoras.</p>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="bg-braz-dark/80 border border-white/10 rounded-xl p-4 flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-gray-400">Habilitação Nacional</p>
+                                <p class="font-display font-semibold text-sm text-white mt-0.5">RNP CONFEA: <span class="text-braz-gold">1222952122</span></p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-braz-teal/20 text-braz-teal text-xs font-semibold shrink-0">
+                                Todo o Brasil
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO SERVIÇOS ==================== -->
+    <section id="servicos" class="py-20 lg:py-28 bg-braz-offwhite">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-braz-teal font-display font-bold text-xs uppercase tracking-[0.2em]">Nossas Especialidades</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-braz-dark mt-3">
+                    Soluções técnicas completas para o seu negócio
+                </h2>
+                <div class="w-16 h-1 bg-braz-gold mx-auto mt-5 rounded-full"></div>
+                <p class="text-gray-600 mt-5 text-base sm:text-lg">
+                    Atuação integrada que reduz burocracias, acelera aprovações e protege o seu empreendimento em todas as etapas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Mineração -->
+                <article class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl border border-gray-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-braz-dark flex items-center justify-center text-braz-gold mb-6 shadow-md">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 20l6-10 4 6 3-4 5 8H3z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4v3m-3-1l1.5 2m4.5-2l-1.5 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-braz-dark mb-3">Mineração</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Assessoria completa do requerimento à operação da jazida, com foco em conformidade regulatória e viabilidade técnica.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-gray-700 mt-auto">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>Elaboração de RAL (Relatório Anual de Lavra)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>Requerimentos para Registro de Extração (Prefeituras)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>Plano de Aproveitamento Econômico (PAE)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>Regularização junto à ANM e Relatórios Técnicos</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>Mapeamento geológico e minerário</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>Planejamento de lavra (curto e longo prazo)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>Dimensionamento e análise de riscos em operações minerárias</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>Plano de Fechamento de Mina</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-gold font-bold mt-0.5">✓</span>
+                            <span>PRAD (Plano de Recuperação de Áreas Degradadas)</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Card 2: Meio Ambiente -->
+                <article class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl border border-gray-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-braz-teal flex items-center justify-center text-white mb-6 shadow-md">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 21c0-9 5-16 14-16 0 9-5 16-14 16z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 21c4-5 8-9 13-13"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-braz-dark mb-3">Meio Ambiente</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Desenvolvimento sustentável e atendimento rigoroso às exigências dos órgãos ambientais municipais, estaduais e federais.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-gray-700 mt-auto">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-teal font-bold mt-0.5">✓</span>
+                            <span>Apoio em licenciamento ambiental</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-teal font-bold mt-0.5">✓</span>
+                            <span>PRAD (Plano de Recuperação de Áreas Degradadas)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-teal font-bold mt-0.5">✓</span>
+                            <span>Geoprocessamento e mapeamento temático</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-teal font-bold mt-0.5">✓</span>
+                            <span>Educação Ambiental</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-teal font-bold mt-0.5">✓</span>
+                            <span>Monitoramento e conformidade legal</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Card 3: Segurança do Trabalho (SST) -->
+                <article class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl border border-gray-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-braz-gold flex items-center justify-center text-braz-dark mb-6 shadow-md">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l8 4v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7l8-4z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-braz-dark mb-3">Segurança do Trabalho (SST)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        Atendimento para indústrias, mineradoras, construtoras, comércios, fazendas e demais segmentos empresariais.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-gray-700 mt-auto">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-dark font-bold mt-0.5">✓</span>
+                            <span>PGR (Programa de Gerenciamento de Riscos)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-dark font-bold mt-0.5">✓</span>
+                            <span>LTCAT, PPP e PCMSO</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-dark font-bold mt-0.5">✓</span>
+                            <span>Laudos de Insalubridade e Periculosidade</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-dark font-bold mt-0.5">✓</span>
+                            <span>Avaliações Ambientais (ruído, calor, agentes químicos e biológicos)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-dark font-bold mt-0.5">✓</span>
+                            <span>GRO e APR (Análise Preliminar de Risco)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-dark font-bold mt-0.5">✓</span>
+                            <span>Plano de Emergência e Evacuação</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-dark font-bold mt-0.5">✓</span>
+                            <span>Ordem de Serviço de Segurança</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-braz-dark font-bold mt-0.5">✓</span>
+                            <span>Treinamentos de NRs</span>
+                        </li>
+                    </ul>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO SOBRE / RESPONSÁVEL TÉCNICO ==================== -->
+    <section id="sobre" class="py-20 lg:py-28 bg-braz-dark text-white relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-96 h-96 bg-braz-teal/10 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Visual Badge / Credentials Box -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="bg-braz-darkLight border border-white/10 rounded-2xl p-8 relative shadow-2xl">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-braz-teal to-braz-dark border border-braz-gold/50 flex items-center justify-center font-display font-extrabold text-2xl text-white">
+                                HB
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-white">Helberte Braz</h3>
+                                <p class="text-braz-gold text-sm font-medium">Responsável Técnico</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center gap-3 bg-white/5 px-4 py-3 rounded-xl border border-white/5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-braz-gold shrink-0"></span>
+                                <span class="text-sm text-gray-200 font-medium">Engenheiro de Minas</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 px-4 py-3 rounded-xl border border-white/5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-braz-teal shrink-0"></span>
+                                <span class="text-sm text-gray-200 font-medium">Engenheiro de Segurança do Trabalho</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 px-4 py-3 rounded-xl border border-white/5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span class="text-sm text-gray-200 font-medium">Gestor Ambiental</span>
+                            </div>
+                        </div>
+
+                        <!-- RNP CONFEA -->
+                        <div class="border border-braz-gold/60 bg-braz-gold/10 rounded-xl p-4 text-center mb-5">
+                            <p class="text-[11px] uppercase tracking-widest text-braz-gold font-semibold">Registro Nacional</p>
+                            <p class="font-display font-bold text-white text-lg mt-1">RNP CONFEA: 1222952122</p>
+                            <p class="text-xs text-gray-300 mt-1">Atuação habilitada em todo o território brasileiro</p>
+                        </div>
+
+                        <!-- Lattes Button -->
+                        <a href="https://busca-cv-lattes.cnpq.br/curriculo/5775451386860924" target="_blank" rel="noopener noreferrer"
+                           class="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-braz-teal border border-white/15 hover:border-braz-teal text-white font-display font-semibold text-sm py-3 rounded-xl transition-all duration-200">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                            Acessar Currículo Lattes
+                        </a>
+                    </div>
+                </div>
+
+                <!-- About Text -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <span class="text-braz-gold font-display font-bold text-xs uppercase tracking-[0.2em]">Quem sou eu?</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                        Experiência em gestão de riscos, monitoramento geotécnico e conformidade legal
+                    </h2>
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                        A <strong class="text-white">Braz Engenharia e Consultoria</strong> é liderada por <strong class="text-white">Helberte Braz</strong>, Engenheiro de Minas, Engenheiro de Segurança do Trabalho e Gestor Ambiental, com experiência em gestão de riscos, monitoramento geotécnico e operações industriais e minerárias.
+                    </p>
+                    <p class="text-gray-300 text-base leading-relaxed">
+                        Atuação voltada para análise técnica, elaboração de documentos regulatórios, monitoramento de estruturas críticas e desenvolvimento de soluções aplicadas à segurança operacional e conformidade legal.
+                    </p>
+
+                    <!-- Complementary Specializations -->
+                    <div class="pt-2">
+                        <p class="text-xs uppercase tracking-widest text-braz-teal font-bold mb-3">Especializações Complementares</p>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-gray-200">Engenharia de Segurança do Trabalho</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-gray-200">Geotecnia</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-gray-200">Geoprocessamento</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-gray-200">Educação Ambiental</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <p class="font-display font-bold text-2xl text-braz-gold">100%</p>
+                            <p class="text-xs text-gray-300 mt-1">Foco em conformidade legal</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <p class="font-display font-bold text-2xl text-braz-teal">Nacional</p>
+                            <p class="text-xs text-gray-300 mt-1">Atendimento via RNP</p>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-white/5 border border-white/10 rounded-xl p-4">
+                            <p class="font-display font-bold text-2xl text-white">Direto</p>
+                            <p class="text-xs text-gray-300 mt-1">Contato com o engenheiro</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO COMO TRABALHAMOS ==================== -->
+    <section id="diferenciais" class="py-20 lg:py-24 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-braz-teal font-display font-bold text-xs uppercase tracking-[0.2em]">Metodologia</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-braz-dark mt-3">
+                    Como Trabalhamos
+                </h2>
+                <div class="w-16 h-1 bg-braz-gold mx-auto mt-5 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Passo 1 -->
+                <div class="relative p-6 rounded-2xl bg-braz-offwhite border border-gray-200/80">
+                    <span class="font-display font-extrabold text-4xl text-braz-gold/30">01</span>
+                    <h3 class="font-display font-bold text-lg text-braz-dark mt-3 mb-2">Diagnóstico Técnico</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Entendemos sua operação, levantamos documentos e mapeamos riscos, exigências e oportunidades.
+                    </p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="relative p-6 rounded-2xl bg-braz-offwhite border border-gray-200/80">
+                    <span class="font-display font-extrabold text-4xl text-braz-teal/30">02</span>
+                    <h3 class="font-display font-bold text-lg text-braz-dark mt-3 mb-2">Planejamento e Laudos</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Elaboração de laudos, relatórios técnicos e projetos sob medida com precisão e rigor normativo.
+                    </p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="relative p-6 rounded-2xl bg-braz-offwhite border border-gray-200/80">
+                    <span class="font-display font-extrabold text-4xl text-braz-gold/30">03</span>
+                    <h3 class="font-display font-bold text-lg text-braz-dark mt-3 mb-2">Execução e Adequação</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Protocolo e adequação operacional junto à ANM, órgãos ambientais e Normas Regulamentadoras.
+                    </p>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="relative p-6 rounded-2xl bg-braz-offwhite border border-gray-200/80">
+                    <span class="font-display font-extrabold text-4xl text-braz-teal/30">04</span>
+                    <h3 class="font-display font-bold text-lg text-braz-dark mt-3 mb-2">Acompanhamento Contínuo</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Monitoramento ativo e suporte técnico contínuo para garantir a tranquilidade do seu negócio.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO CONTATO ==================== -->
+    <section id="contato" class="py-20 lg:py-28 bg-braz-offwhite">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-braz-teal font-display font-bold text-xs uppercase tracking-[0.2em]">Fale Conosco</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-braz-dark">
+                        Pronto para regularizar ou otimizar sua operação?
+                    </h2>
+                    <p class="text-gray-600 text-base leading-relaxed">
+                        Entre em contato diretamente pelos nossos canais ou preencha o formulário ao lado para enviar sua demanda direto para o nosso WhatsApp.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/5521997734339" target="_blank" rel="noopener noreferrer" 
+                           class="flex items-center gap-4 p-4 rounded-xl bg-white border border-gray-200 hover:border-braz-teal transition-colors group">
+                            <div class="w-12 h-12 rounded-lg bg-braz-teal/10 text-braz-teal flex items-center justify-center shrink-0 group-hover:bg-braz-teal group-hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-medium">WhatsApp / Telefone</p>
+                                <p class="font-display font-bold text-braz-dark">(21) 99773-4339</p>
+                            </div>
+                        </a>
+
+                        <!-- E-mail -->
+                        <a href="mailto:engenheirohb@gmail.com" 
+                           class="flex items-center gap-4 p-4 rounded-xl bg-white border border-gray-200 hover:border-braz-gold transition-colors group">
+                            <div class="w-12 h-12 rounded-lg bg-braz-gold/15 text-braz-goldDark flex items-center justify-center shrink-0 group-hover:bg-braz-gold group-hover:text-braz-dark transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-medium">E-mail</p>
+                                <p class="font-display font-bold text-braz-dark break-all">engenheirohb@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://instagram.com/brazengenhariaeconsultoria" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-4 p-4 rounded-xl bg-white border border-gray-200 hover:border-braz-dark transition-colors group">
+                            <div class="w-12 h-12 rounded-lg bg-braz-dark/10 text-braz-dark flex items-center justify-center shrink-0 group-hover:bg-braz-dark group-hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-medium">Instagram</p>
+                                <p class="font-display font-bold text-braz-dark">@brazengenhariaeconsultoria</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick WhatsApp Form -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200 space-y-5">
+                        <h3 class="font-display font-bold text-xl text-braz-dark mb-1">Envie sua solicitação rápida</h3>
+                        <p class="text-sm text-gray-500 mb-4">Ao clicar em enviar, abriremos o seu WhatsApp com os dados prontos.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nome" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Seu Nome</label>
+                                <input type="text" id="nome" required placeholder="Ex: João Silva"
+                                       class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-braz-teal focus:ring-2 focus:ring-braz-teal/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="area" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Área de Interesse</label>
+                                <select id="area" required
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-braz-teal focus:ring-2 focus:ring-braz-teal/20 outline-none text-sm bg-white transition-all">
+                                    <option value="Mineração">Mineração</option>
+                                    <option value="Meio Ambiente">Meio Ambiente</option>
+                                    <option value="Segurança do Trabalho (SST)">Segurança do Trabalho (SST)</option>
+                                    <option value="Consultoria Integrada / Outro">Consultoria Integrada / Outro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="cidade" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Cidade / Estado</label>
+                            <input type="text" id="cidade" required placeholder="Ex: Rio de Janeiro / RJ"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-braz-teal focus:ring-2 focus:ring-braz-teal/20 outline-none text-sm transition-all">
+                        </div>
+
+                        <div>
+                            <label for="mensagem" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">Breve descrição da demanda</label>
+                            <textarea id="mensagem" rows="3" required placeholder="Conte um pouco sobre o que você precisa..."
+                                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-braz-teal focus:ring-2 focus:ring-braz-teal/20 outline-none text-sm transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full bg-braz-dark hover:bg-braz-teal text-white font-display font-bold py-4 rounded-xl transition-colors duration-200 flex items-center justify-center gap-2 shadow-lg">
+                            <span>Enviar Solicitação pelo WhatsApp</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-braz-dark text-gray-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/10">
+                <!-- Brand -->
+                <div class="flex items-center gap-3">
+                    <svg class="w-9 h-10" viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Braz Engenharia e Consultoria">
+                        <!-- Bold White Shield-'B' Monogram Outline -->
+                        <path d="M22 18 L48 6 L72 18 L72 44 C64 47 60 51 58 55 C74 59 83 70 83 84 C83 98 71 106 52 106 L22 106 Z" fill="#161E24" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+                        <!-- Upper Cavity: Mineral Teal (#3D9999) Leaf with Center Vein -->
+                        <path d="M35 47 C35 28 48 19 63 19 C63 36 53 49 38 51 C36 51.2 35 49.5 35 47 Z" fill="#3D9999"/>
+                        <path d="M36 50 C44 39 53 29 61 21" stroke="#161E24" stroke-width="2.6" stroke-linecap="round"/>
+                        <!-- Lower Cavity: Three Parallel Angled Gold (#C8A252) Mineral Strata Stripes -->
+                        <path d="M25 69 C35 66 43 60 54 57 C59 55.5 64 56.5 68 58.5 L66 64.5 C61 62.5 57 62 52 63.5 C42 66.5 34 72 25 75 Z" fill="#C8A252"/>
+                        <path d="M25 81 C36 77.5 45 71.5 56 68 C63 66 69 67.5 74 70 L72 76.5 C66 74 61 73.5 55 75 C44 78.5 35 84.5 25 87.5 Z" fill="#C8A252"/>
+                        <path d="M25 93 C36 89.5 46 83.5 58 80 C65 78 71 79.5 75 82 C74 85.5 72 88.5 69 91 C63 88.5 58 88 53 89.5 C43 92.5 35 97.5 25 100 Z" fill="#C8A252"/>
+                    </svg>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-display font-extrabold text-lg tracking-[0.16em] text-white">BRAZ</span>
+                        <span class="text-[9px] font-medium tracking-[0.14em] text-braz-gold uppercase">Engenharia e Consultoria</span>
+                    </div>
+                </div>
+
+                <!-- Quick Info -->
+                <div class="text-center md:text-right text-sm space-y-1">
+                    <p class="text-white font-semibold">Helberte Braz — <span class="text-braz-gold">RNP CONFEA: 1222952122</span></p>
+                    <p class="text-gray-400">Atendimento Nacional • Mineração, Meio Ambiente e SST</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+                <p>© <span id="current-year"></span> Braz Engenharia e Consultoria. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <a href="mailto:engenheirohb@gmail.com" class="hover:text-braz-gold transition-colors">engenheirohb@gmail.com</a>
+                    <span>•</span>
+                    <a href="https://wa.me/5521997734339" target="_blank" rel="noopener noreferrer" class="hover:text-braz-teal transition-colors">(21) 99773-4339</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE TRIAGE CHAT WIDGET ==================== -->
+    <div id="triage-widget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        
+        <!-- Chat Window -->
+        <div id="chat-window" class="chat-window chat-hidden mb-3 w-[320px] sm:w-[350px] bg-braz-dark border border-white/15 rounded-2xl shadow-2xl overflow-hidden text-white">
+            <!-- Header -->
+            <div class="bg-braz-darkLight px-4 py-3.5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-braz-teal/20 border border-braz-teal flex items-center justify-center text-braz-teal font-bold text-xs">
+                        HB
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-sm leading-none">Atendimento Rápido</p>
+                        <p class="text-[11px] text-emerald-400 flex items-center gap-1 mt-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online via WhatsApp
+                        </p>
+                    </div>
+                </div>
+                <button id="close-chat-btn" aria-label="Fechar chat" class="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Chat Body -->
+            <div id="chat-body" class="p-4 space-y-3 max-h-[340px] overflow-y-auto text-sm bg-braz-dark">
+                <!-- Messages injected dynamically via JS -->
+            </div>
+
+            <!-- Chat Input Footer -->
+            <div id="chat-footer" class="p-3 bg-braz-darkLight border-t border-white/10">
+                <!-- Controls injected dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Floating Trigger Button -->
+        <button id="open-chat-btn" aria-label="Abrir atendimento rápido"
+                class="group flex items-center gap-2.5 bg-braz-teal hover:bg-braz-tealDark text-white px-4 py-3.5 rounded-full shadow-2xl shadow-braz-teal/30 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none">
+            <span class="hidden sm:inline-block bg-braz-dark/80 text-braz-gold text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                Atendimento Rápido
+            </span>
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Custom Script -->
+    <script>
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+        }));
+
+        // Contact Form -> Open WhatsApp with formatted text
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const area = document.getElementById('area').value;
+            const cidade = document.getElementById('cidade').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+
+            const texto = `Olá, Helberte! Vim pelo site da *Braz Engenharia e Consultoria*.\n\n*Nome:* ${nome}\n*Área:* ${area}\n*Cidade/UF:* ${cidade}\n*Demanda:* ${mensagem}`;
+            const url = `https://wa.me/5521997734339?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        // ==================== INTERACTIVE TRIAGE CHAT LOGIC ====================
+        const openChatBtn = document.getElementById('open-chat-btn');
+        const closeChatBtn = document.getElementById('close-chat-btn');
+        const chatWindow = document.getElementById('chat-window');
+        const chatBody = document.getElementById('chat-body');
+        const chatFooter = document.getElementById('chat-footer');
+
+        let chatOpen = false;
+        let step = 0;
+        const triageData = { area: '', local: '', demanda: '' };
+
+        function addBotMessage(text) {
+            const div = document.createElement('div');
+            div.className = 'bg-braz-darkLight border border-white/10 rounded-xl rounded-tl-none p-3 text-gray-200 leading-relaxed max-w-[90%]';
+            div.textContent = text;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function addUserMessage(text) {
+            const div = document.createElement('div');
+            div.className = 'bg-braz-teal text-white rounded-xl rounded-tr-none p-3 ml-auto max-w-[85%] font-medium';
+            div.textContent = text;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function renderStep() {
+            chatFooter.innerHTML = '';
+
+            if (step === 1) {
+                const areas = ['Mineração', 'Meio Ambiente', 'SST', 'Outro'];
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 gap-2';
+                areas.forEach(area => {
+                    const btn = document.createElement('button');
+                    btn.className = 'bg-braz-dark hover:bg-braz-teal border border-white/15 hover:border-braz-teal text-white text-xs font-semibold py-2.5 px-2 rounded-lg transition-colors';
+                    btn.textContent = area;
+                    btn.onclick = () => {
+                        triageData.area = area;
+                        addUserMessage(area);
+                        step = 2;
+                        setTimeout(() => {
+                            addBotMessage('Ótimo! Em qual cidade/estado fica o seu empreendimento?');
+                            renderStep();
+                        }, 300);
+                    };
+                    grid.appendChild(btn);
+                });
+                chatFooter.appendChild(grid);
+            } else if (step === 2) {
+                const form = document.createElement('form');
+                form.className = 'flex gap-2';
+                form.innerHTML = `
+                    <input type="text" id="chat-input" required placeholder="Ex: Cuiabá / MT"
+                           class="flex-1 bg-braz-dark border border-white/15 focus:border-braz-teal rounded-lg px-3 py-2 text-xs text-white outline-none">
+                    <button type="submit" class="bg-braz-gold text-braz-dark font-bold text-xs px-3.5 py-2 rounded-lg hover:bg-braz-goldDark transition-colors">OK</button>
+                `;
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    const val = document.getElementById('chat-input').value.trim();
+                    if (!val) return;
+                    triageData.local = val;
+                    addUserMessage(val);
+                    step = 3;
+                    setTimeout(() => {
+                        addBotMessage('Perfeito. Faça uma breve descrição da sua demanda:');
+                        renderStep();
+                    }, 300);
+                };
+                chatFooter.appendChild(form);
+                setTimeout(() => document.getElementById('chat-input')?.focus(), 50);
+            } else if (step === 3) {
+                const form = document.createElement('form');
+                form.className = 'flex gap-2';
+                form.innerHTML = `
+                    <input type="text" id="chat-input" required placeholder="Ex: Preciso de PGR e LTCAT..."
+                           class="flex-1 bg-braz-dark border border-white/15 focus:border-braz-teal rounded-lg px-3 py-2 text-xs text-white outline-none">
+                    <button type="submit" class="bg-braz-gold text-braz-dark font-bold text-xs px-3.5 py-2 rounded-lg hover:bg-braz-goldDark transition-colors">OK</button>
+                `;
+                form.onsubmit = (e) => {
+                    e.preventDefault();
+                    const val = document.getElementById('chat-input').value.trim();
+                    if (!val) return;
+                    triageData.demanda = val;
+                    addUserMessage(val);
+                    step = 4;
+                    setTimeout(() => {
+                        addBotMessage('Tudo pronto! Clique no botão abaixo para enviar o resumo direto para o WhatsApp do Eng. Helberte Braz.');
+                        renderStep();
+                    }, 300);
+                };
+                chatFooter.appendChild(form);
+                setTimeout(() => document.getElementById('chat-input')?.focus(), 50);
+            } else if (step === 4) {
+                const texto = `Olá, Helberte! Iniciei uma triagem pelo site da *Braz Engenharia e Consultoria*:\n\n*1. Área:* ${triageData.area}\n*2. Cidade/UF:* ${triageData.local}\n*3. Demanda:* ${triageData.demanda}`;
+                const url = `https://wa.me/5521997734339?text=${encodeURIComponent(texto)}`;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex flex-col gap-2';
+                wrapper.innerHTML = `
+                    <a href="${url}" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-braz-teal hover:bg-braz-tealDark text-white font-display font-bold text-xs py-3 rounded-lg text-center transition-colors shadow-lg">
+                        Enviar para o WhatsApp
+                    </a>
+                    <button type="button" id="restart-chat" class="text-[11px] text-gray-400 hover:text-white underline">
+                        Refazer triagem
+                    </button>
+                `;
+                chatFooter.appendChild(wrapper);
+                document.getElementById('restart-chat').onclick = initChat;
+            }
+        }
+
+        function initChat() {
+            chatBody.innerHTML = '';
+            step = 1;
+            addBotMessage('Olá! Sou o assistente da Braz Engenharia. Qual área você precisa de atendimento?');
+            renderStep();
+        }
+
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            if (chatOpen) {
+                chatWindow.classList.remove('chat-hidden');
+                chatWindow.classList.add('chat-visible');
+                if (step === 0) initChat();
+            } else {
+                chatWindow.classList.remove('chat-visible');
+                chatWindow.classList.add('chat-hidden');
+            }
+        }
+
+        openChatBtn.addEventListener('click', toggleChat);
+        closeChatBtn.addEventListener('click', toggleChat);
+    </script>
+</body>
+</html>
